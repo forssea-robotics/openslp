@@ -651,7 +651,14 @@ int main(int argc, char * argv[])
          || SLPDOutgoingInit()
          || SLPDKnownDAInit())
       SLPDFatal("slpd initialization failed\n");
-   SLPDLog("Agent Interfaces = %s\n", G_SlpdProperty.interfaces);
+
+   /* Stop slpd until interfaces is null (unknown) */
+   if (G_SlpdProperty.interfaces == NULL) {
+      SLPDFatal("No agent interfaces found\n");
+   } else {
+      SLPDLog("Agent Interfaces = %s\n", G_SlpdProperty.interfaces);
+   }
+
    if (G_SlpdProperty.port != SLP_RESERVED_PORT)
       SLPDLog("Using port %d instead of default %d\n", G_SlpdProperty.port, SLP_RESERVED_PORT);
 
