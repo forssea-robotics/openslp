@@ -608,6 +608,12 @@ SLPEXP SLPError SLPAPI SLPAssociateIP(
       SLPHandle      hSLP, 
       const char *   unicast_ip);
 
+/*=========================================================================
+ * SLPDissociateIP (FORSSEA)
+ */
+SLPEXP SLPError SLPAPI SLPDissociateIP(
+      SLPHandle      hSLP);
+
 #if __cplusplus
 }
 #endif

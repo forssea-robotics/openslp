@@ -382,4 +382,33 @@ SLPEXP SLPError SLPAPI SLPAssociateIP(
 #endif   /* ! UNICAST_NOT_SUPPORTED */
 }
 
+/** Dissociate unicast IP address from an open SLP handle.
+ *
+ * @param[in] hSLP - The SLPHandle
+ *
+ * @return An SLPError code.
+ */
+SLPEXP SLPError SLPAPI SLPDissociateIP(
+      SLPHandle hSLP)
+{
+#ifndef UNICAST_NOT_SUPPORTED
+   SLPHandleInfo * handle;
+
+   SLP_ASSERT(hSLP != 0);
+   SLP_ASSERT(*(unsigned int *)hSLP == SLP_HANDLE_SIG);
+
+   /* check for invalid parameters */
+   if (!hSLP || *(unsigned int*)hSLP != SLP_HANDLE_SIG)
+      return SLP_PARAMETER_BAD;
+
+   handle = (SLPHandleInfo *)hSLP;
+   handle->dounicast = SLP_FALSE;
+
+   return SLP_OK;
+#else
+   (void)hSLP;
+   return SLP_NOT_IMPLEMENTED;
+#endif   /* ! UNICAST_NOT_SUPPORTED */
+}
+
 /*=========================================================================*/
